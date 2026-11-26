@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Skills - RefugeeConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>My Professional Skills</h1>
+        <p>Add your skills and show your professional abilities to employers.</p>
+
+        <section class="card">
+            <h2>Add a New Skill</h2>
+
+            <form method="POST">
+                <label for="skill_name">Skill Name</label>
+                <input
+                    type="text"
+                    id="skill_name"
+                    name="skill_name"
+                    placeholder="Example: Python"
+                    required>
+
+                <label for="proficiency">Proficiency Level</label>
+                <select id="proficiency" name="proficiency" required>
+                    <option value="">Choose your level</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+
+                <button type="submit">Add Skill</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>My Saved Skills</h2>
+
+            {% if skills %}
+                {% for skill in skills %}
+                    <p>
+                        <strong>{{ skill.skill_name }}</strong>
+                        — {{ skill.proficiency }}
+                    </p>
+                {% endfor %}
+            {% else %}
+                <p>You haven't added any skills yet.</p>
+            {% endif %}
+        </section>
+
+        <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+    </main>
+</body>
+</html>

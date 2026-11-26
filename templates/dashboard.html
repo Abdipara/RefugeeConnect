@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | RefugeeConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="container">
+    <nav>
+        <h2>RefugeeConnect</h2>
+
+        <div>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('jobs') }}">Find Jobs</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+</header>
+
+<main class="dashboard-container">
+
+    <section class="dashboard-welcome">
+        <div>
+            <span class="dashboard-eyebrow">YOUR CAREER JOURNEY</span>
+            <h1>Welcome, {{ user.full_name }}!</h1>
+            <p>
+                Your next opportunity starts here.
+                Connect, learn, and grow with RefugeeConnect.
+            </p>
+        </div>
+
+        <div class="role-badge">
+            {{ user.role|replace("_", " ")|title }}
+        </div>
+    </section>
+
+    {% if user.role == "job_seeker" %}
+
+        <section class="dashboard-section">
+            <h2>Your Job Seeker Dashboard</h2>
+            <p class="section-description">
+                Explore opportunities and develop your professional career.
+            </p>
+
+            <div class="dashboard-grid">
+
+                <article class="dashboard-card">
+                    <div class="dashboard-icon">💼</div>
+                    <h3>Find Jobs</h3>
+                    <p>Explore job opportunities that match your skills.</p>
+                    <a href="{{ url_for('jobs') }}" class="dashboard-button">
+                        Explore Jobs →
+                    </a>
+                </article>
+
+                <article class="dashboard-card">
+                    <div class="dashboard-icon">📄</div>
+                    <h3>My Applications</h3>
+                    <p>Track your applications and check their progress.</p>
+                    <a href="{{ url_for('my_applications') }}" class="dashboard-button">
+                        View Applications →
+                    </a>
+                </article>
+
+                <article class="dashboard-card">
+                    <div class="dashboard-icon">⭐</div>
+                    <h3>My Professional Skills</h3>
+                    <p>Showcase your skills and professional abilities.</p>
+                    <a href="{{ url_for('my_skills') }}" class="dashboard-button">
+                        Manage Skills →
+                    </a>
+                </article>
+
+                <article class="dashboard-card">
+                    <div class="dashboard-icon">🤝</div>
+                    <h3>Find Mentors</h3>
+                    <p>Connect with professionals who can guide your career.</p>
+                    <a href="{{ url_for('mentors') }}" class="dashboard-button">
+                        Find Mentors →
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+    {% elif user.role == "mentor" %}
+
+        <section class="dashboard-section">
+            <h2>Your Mentor Dashboard</h2>
+            <p class="section-description">
+                Share your knowledge and help skilled refugees grow.
+            </p>
+
+            <div class="dashboard-grid">
+
+                <article class="dashboard-card">
+                    <div class="dashboard-icon">🤝</div>
+                    <h3>Mentorship Requests</h3>
+                    <p>Review requests from people seeking professional guidance.</p>
+                    <a href="{{ url_for('mentor_requests') }}"
+                       class="dashboard-button">
+                        View Requests →
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+    {% elif user.role == "employer" %}
+
+        <section class="dashboard-section">
+            <h2>Your Employer Dashboard</h2>
+            <p class="section-description">
+                Discover skilled talent and manage your opportunities.
+            </p>
+
+            <div class="dashboard-grid">
+
+                <article class="dashboard-card">
+                    <div class="dashboard-icon">➕</div>
+                    <h3>Post a Job</h3>
+                    <p>Share employment opportunities with skilled candidates.</p>
+                    <a href="{{ url_for('post_job') }}" class="dashboard-button">
+                        Post a Job →
+                    </a>
+                </article>
+
+                <article class="dashboard-card">
+                    <div class="dashboard-icon">💼</div>
+                    <h3>View Jobs</h3>
+                    <p>Explore the opportunities currently listed on the platform.</p>
+                    <a href="{{ url_for('jobs') }}" class="dashboard-button">
+                        View Jobs →
+                    </a>
+                </article>
+
+                <article class="dashboard-card">
+                    <div class="dashboard-icon">📋</div>
+                    <h3>Job Applications</h3>
+                    <p>Review applications submitted by job seekers.</p>
+                    <a href="{{ url_for('employer_applications') }}"
+                       class="dashboard-button">
+                        View Applications →
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+    {% endif %}
+
+    <section class="dashboard-bottom">
+        <h2>Building pathways to opportunity</h2>
+        <p>
+            Your skills, experience, and ambitions matter.
+            Keep moving forward with RefugeeConnect.
+        </p>
+        <a href="{{ url_for('home') }}">Back to Homepage →</a>
+    </section>
+
+</main>
+
+<footer class="container">
+    <p>© 2026 RefugeeConnect. All rights reserved.</p>
+    <p>Building pathways to opportunity and inclusion.</p>
+</footer>
+
+</body>
+</html>

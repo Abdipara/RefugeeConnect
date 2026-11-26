@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employer Applications - RefugeeConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Job Applications</h1>
+        <p>Welcome, {{ current_user.full_name }}!</p>
+
+        {% if applications %}
+            {% for application in applications %}
+                <section class="card">
+                    <h2>{{ application.title }}</h2>
+                    <p><strong>Company:</strong> {{ application.company }}</p>
+                    <p><strong>Applicant:</strong> {{ application.full_name }}</p>
+                    <p><strong>Email:</strong> {{ application.email }}</p>
+                    <p><strong>Applied:</strong> {{ application.applied_at }}</p>
+
+                    <h3>Cover Letter</h3>
+                    <p>{{ application.cover_letter }}</p>
+
+                    <p>
+    <strong>Current Status:</strong>
+    {{ application.status|capitalize }}
+</p>
+
+<form method="POST"
+      action="{{ url_for('update_application_status', application_id=application.id) }}">
+
+    <label for="status-{{ application.id }}">Update Status:</label>
+
+    <select name="status" id="status-{{ application.id }}" required>
+        <option value="reviewed">Reviewed</option>
+        <option value="accepted">Accepted</option>
+        <option value="rejected">Rejected</option>
+    </select>
+
+    <button type="submit">Update Status</button>
+</form>
+                </section>
+            {% endfor %}
+        {% else %}
+            <p>No applications have been submitted for your jobs yet.</p>
+        {% endif %}
+
+        <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+        <p><a href="{{ url_for('logout') }}">Logout</a></p>
+    </main>
+</body>
+</html>

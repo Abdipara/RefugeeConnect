@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Mentorship - RefugeeConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Request Mentorship</h1>
+
+        <section class="card">
+            <h2>{{ mentor.full_name }}</h2>
+            <p><strong>Education:</strong> {{ mentor.education or "Not provided" }}</p>
+            <p><strong>Experience:</strong> {{ mentor.experience or "Not provided" }}</p>
+            <p><strong>About:</strong> {{ mentor.bio or "No biography provided." }}</p>
+        </section>
+
+        <form method="POST">
+            <label for="message">Your Message</label>
+
+            <textarea
+                id="message"
+                name="message"
+                rows="7"
+                placeholder="Introduce yourself and explain why you would like this mentor's guidance..."
+                required></textarea>
+
+            <button type="submit">Send Mentorship Request</button>
+        </form>
+
+        <p><a href="{{ url_for('mentors') }}">Back to Mentors</a></p>
+    </main>
+</body>
+</html>

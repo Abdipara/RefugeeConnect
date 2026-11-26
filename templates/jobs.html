@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Jobs | RefugeeConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="container">
+    <nav>
+        <h2>RefugeeConnect</h2>
+
+        <div>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('jobs') }}">Find Jobs</a>
+
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Join Us</a>
+            {% endif %}
+        </div>
+    </nav>
+</header>
+
+<section class="jobs-hero">
+    <div class="container">
+        <span class="jobs-label">CAREER OPPORTUNITIES</span>
+
+        <h1>Find Your Next Opportunity</h1>
+
+        <p>
+            Discover opportunities that match your skills,
+            experience, and professional ambitions.
+        </p>
+    </div>
+</section>
+
+<main class="container jobs-container">
+
+    <div class="jobs-heading">
+        <div>
+            <h2>Explore Job Opportunities</h2>
+            <p>Discover opportunities and take the next step in your career.</p>
+        </div>
+
+        <span class="jobs-count">
+            {{ jobs|length }} Opportunities
+        </span>
+    </div>
+
+    {% if jobs %}
+
+        <div class="jobs-grid">
+
+            {% for job in jobs %}
+
+                <article class="job-card">
+
+                    <div class="job-card-top">
+
+                        <div class="company-icon">
+                            {{ job.company[0]|upper }}
+                        </div>
+
+                        <div class="job-company">
+                            <h3>{{ job.title }}</h3>
+                            <p>{{ job.company }}</p>
+                        </div>
+
+                    </div>
+
+                    <div class="job-details">
+
+                        <span>
+                            📍 {{ job.location or "Location not specified" }}
+                        </span>
+
+                        <span>
+                            💼 {{ job.job_type }}
+                        </span>
+
+                    </div>
+
+                    <p class="job-description">
+                        {{ job.description }}
+                    </p>
+
+                    {% if job.is_demo %}
+                        <div class="demo-warning">
+                            DEMO LISTING — NOT A CONFIRMED VACANCY
+                        </div>
+                    {% endif %}
+
+                    <div class="job-card-footer">
+
+                        {% if current_user.is_authenticated
+                              and current_user.role == "job_seeker" %}
+
+                            <a class="apply-button"
+                               href="{{ url_for('apply_job', job_id=job.id) }}">
+                                Apply for this Job →
+                            </a>
+
+                        {% elif not current_user.is_authenticated %}
+
+                            <a class="apply-button"
+                               href="{{ url_for('login') }}">
+                                Login to Apply →
+                            </a>
+
+                        {% elif current_user.role == "employer" %}
+
+                            <span class="job-view-label">
+                                Employer View
+                            </span>
+
+                        {% else %}
+
+                            <span class="job-view-label">
+                                Job Opportunity
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="no-jobs">
+            <h2>No Jobs Available Yet</h2>
+            <p>Please check again later for new opportunities.</p>
+        </div>
+
+    {% endif %}
+
+    <section class="jobs-callout">
+        <h2>Your Skills Deserve Opportunities</h2>
+
+        <p>
+            Build your professional profile, connect with mentors,
+            and take the next step in your career.
+        </p>
+
+        {% if current_user.is_authenticated
+              and current_user.role == "job_seeker" %}
+
+            <a href="{{ url_for('my_skills') }}" class="callout-button">
+                View My Skills
+            </a>
+
+        {% elif not current_user.is_authenticated %}
+
+            <a href="{{ url_for('register') }}" class="callout-button">
+                Join RefugeeConnect
+            </a>
+
+        {% endif %}
+    </section>
+
+</main>
+
+<footer class="container">
+    <p>© 2026 RefugeeConnect. All rights reserved.</p>
+    <p>Building pathways to opportunity and inclusion.</p>
+</footer>
+
+</body>
+</html>

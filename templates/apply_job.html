@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Job - RefugeeConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Apply for {{ job.title }}</h1>
+
+        <p><strong>Company:</strong> {{ job.company }}</p>
+        <p><strong>Location:</strong> {{ job.location or "Not specified" }}</p>
+        <p>{{ job.description }}</p>
+
+        <form method="POST">
+            <label>Cover Letter</label>
+            <textarea name="cover_letter" rows="7"
+                placeholder="Explain why you are interested in this opportunity..."
+                required></textarea>
+
+            <button type="submit">Submit Application</button>
+        </form>
+
+        <p><a href="{{ url_for('jobs') }}">Back to Jobs</a></p>
+    </main>
+</body>
+</html>

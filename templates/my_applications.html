@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications - RefugeeConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>My Job Applications</h1>
+        <p>Track the progress of your job applications.</p>
+
+        {% if applications %}
+            {% for application in applications %}
+                <section class="card">
+                    <h2>{{ application.title }}</h2>
+
+                    <p><strong>Company:</strong> {{ application.company }}</p>
+
+                    <p><strong>Location:</strong>
+                        {{ application.location or "Not specified" }}</p>
+
+                    <p><strong>Application Date:</strong>
+                        {{ application.applied_at }}</p>
+
+                    <p><strong>Status:</strong>
+                        {{ application.status|capitalize }}</p>
+                </section>
+            {% endfor %}
+        {% else %}
+            <p>You have not applied for any jobs yet.</p>
+        {% endif %}
+
+        <p><a href="{{ url_for('jobs') }}">Find More Jobs</a></p>
+        <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+    </main>
+</body>
+</html>

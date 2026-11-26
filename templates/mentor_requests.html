@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentorship Requests - RefugeeConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Mentorship Requests</h1>
+        <p>Welcome, {{ current_user.full_name }}!</p>
+
+        {% if requests %}
+            {% for item in requests %}
+                <section class="card">
+                    <h2>{{ item.full_name }}</h2>
+
+                    <p><strong>Email:</strong> {{ item.email }}</p>
+                    <p><strong>Request Date:</strong> {{ item.requested_at }}</p>
+
+                    <h3>Message</h3>
+                    <p>{{ item.message }}</p>
+
+                   
+<p>
+    <strong>Current Status:</strong>
+    {{ item.status|capitalize }}
+</p>
+
+{% if item.status == "pending" %}
+    <form method="POST"
+          action="{{ url_for('update_mentorship_status', request_id=item.id) }}">
+
+        <button type="submit" name="status" value="accepted">
+            Accept Request
+        </button>
+
+        <button type="submit" name="status" value="rejected">
+            Reject Request
+        </button>
+    </form>
+{% endif %}
+
+                </section>
+            {% endfor %}
+        {% else %}
+            <p>You have no mentorship requests yet.</p>
+        {% endif %}
+
+        <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+        <p><a href="{{ url_for('logout') }}">Logout</a></p>
+    </main>
+</body>
+</html>

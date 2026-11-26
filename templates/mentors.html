@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Mentors - RefugeeConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Find Professional Mentors</h1>
+        <p>Connect with professionals who can guide your career development.</p>
+
+        {% if mentors %}
+            {% for mentor in mentors %}
+                <section class="card">
+                    <h2>{{ mentor.full_name }}</h2>
+
+                    <p><strong>Education:</strong>
+                        {{ mentor.education or "Not provided" }}</p>
+
+                    <p><strong>Experience:</strong>
+                        {{ mentor.experience or "Not provided" }}</p>
+
+                    <p><strong>Location:</strong>
+                        {{ mentor.location or "Not provided" }}</p>
+
+                    <p><strong>About:</strong>
+                        {{ mentor.bio or "No biography provided yet." }}</p>
+
+                    <a href="{{ url_for('request_mentorship', mentor_id=mentor.id) }}">
+                        Request Mentorship
+                    </a>
+                </section>
+            {% endfor %}
+        {% else %}
+            <p>No mentors are registered yet. Please check again later.</p>
+        {% endif %}
+
+        <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+    </main>
+</body>
+</html>

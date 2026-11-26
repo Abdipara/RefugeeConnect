@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job - RefugeeConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Post a Job Opportunity</h1>
+        <p>Share an opportunity with skilled job seekers.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Job Title</label>
+            <input type="text" name="title" required>
+
+            <label>Company Name</label>
+            <input type="text" name="company" required>
+
+            <label>Job Description</label>
+            <textarea name="description" rows="5" required></textarea>
+
+            <label>Location</label>
+            <input type="text" name="location">
+
+            <label>Job Type</label>
+            <select name="job_type" required>
+                <option value="">Select job type</option>
+                <option value="Full-time">Full-time</option>
+                <option value="Part-time">Part-time</option>
+                <option value="Internship">Internship</option>
+                <option value="Remote">Remote</option>
+            </select>
+
+            <button type="submit">Publish Job</button>
+        </form>
+
+        <p><a href="{{ url_for('jobs') }}">View Jobs</a></p>
+        <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+    </main>
+</body>
+</html>

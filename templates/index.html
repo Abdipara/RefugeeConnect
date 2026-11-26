@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RefugeeConnect | Unlocking Displaced Talent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="container">
+    <nav>
+        <h2>RefugeeConnect</h2>
+
+        <div>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('jobs') }}">Find Jobs</a>
+
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Join Us</a>
+            {% endif %}
+        </div>
+    </nav>
+</header>
+
+<main>
+    
+<section class="hero container">
+
+    <div class="hero-content">
+        <span class="hero-tag">SKILLS • OPPORTUNITY • INCLUSION</span>
+
+        <h1>
+            Unlocking Displaced Talent.
+            Creating Opportunities.
+        </h1>
+
+        <p>
+            RefugeeConnect connects skilled refugees and asylum
+            seekers with employment opportunities, professional
+            mentors, and skills development resources.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('jobs') }}" class="btn">
+                Explore Opportunities →
+            </a>
+
+            {% if not current_user.is_authenticated %}
+                <a href="{{ url_for('register') }}" class="btn hero-secondary">
+                    Join Our Community
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img
+            src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85"
+            alt="Diverse professionals collaborating in a modern workplace">
+        <div class="image-caption">
+            <strong>Talent has no borders.</strong>
+            <span>Building pathways to opportunity.</span>
+        </div>
+    </div>
+
+</section>
+
+
+    <section class="container">
+        <h2>What RefugeeConnect Offers</h2>
+
+        <div class="features">
+            <div class="card">
+                <h3>Employment Opportunities</h3>
+                <p>
+                    Discover job opportunities and connect with
+                    employers looking for skilled talent.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Professional Mentorship</h3>
+                <p>
+                    Connect with professionals who can support
+                    your career development.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Skills Development</h3>
+                <p>
+                    Showcase your skills and professional abilities
+                    to potential employers.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2>Our Mission</h2>
+
+        <p>
+            We believe that displacement should not prevent talented
+            people from contributing to society. RefugeeConnect aims
+            to create pathways for skilled refugees to access
+            meaningful employment and professional development.
+        </p>
+    </section>
+
+    <section class="container">
+        <h2>Our Development Goals</h2>
+
+        <ul>
+            <li>Quality Education — SDG 4</li>
+            <li>Decent Work and Economic Growth — SDG 8</li>
+            <li>Reduced Inequalities — SDG 10</li>
+            <li>Partnerships for the Goals — SDG 17</li>
+        </ul>
+    </section>
+
+    <section class="container">
+        <h2>Important Notice</h2>
+        <p>
+            RefugeeConnect is a demonstration project.
+            Sample job listings and accounts are fictional and
+            do not represent confirmed vacancies or verified partnerships.
+        </p>
+    </section>
+</main>
+
+<footer class="container">
+    <p>&copy; 2026 RefugeeConnect. All rights reserved.</p>
+    <p>Building pathways to opportunity and inclusion.</p>
+</footer>
+
+</body>
+</html>
